@@ -1,0 +1,166 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-electric: var(--electric);
+  --color-electric-glow: var(--electric-glow);
+  --color-cream: var(--cream);
+  --color-peach: var(--peach);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-blush: var(--blush);
+  --color-butter: var(--butter);
+  --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Professional enterprise SaaS theme */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.04 252);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.04 252);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.04 252);
+  --primary: oklch(0.22 0.06 252);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0.01 240);
+  --secondary-foreground: oklch(0.22 0.06 252);
+  --muted: oklch(0.97 0.01 240);
+  --muted-foreground: oklch(0.48 0.03 250);
+  --accent: oklch(0.95 0.04 230);
+  --accent-foreground: oklch(0.22 0.06 252);
+  --destructive: oklch(0.6 0.24 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.92 0.01 240);
+  --input: oklch(0.92 0.01 240);
+  --ring: oklch(0.58 0.18 245);
+
+  /* Brand */
+  --navy: oklch(0.22 0.06 252);
+  --navy-deep: oklch(0.14 0.05 252);
+  --electric: oklch(0.58 0.20 250);              /* electric blue */
+  --electric-glow: oklch(0.72 0.16 240);
+
+  /* Subtle enterprise surfaces (kept names for compat) */
+  --cream:  oklch(0.985 0.005 240);              /* near-white */
+  --peach:  oklch(0.97 0.015 30);                /* warm neutral */
+  --mint:   oklch(0.96 0.03 175);                /* cool neutral */
+  --sky:    oklch(0.96 0.03 230);                /* sky tint */
+  --blush:  oklch(0.97 0.02 15);                 /* blush neutral */
+  --butter: oklch(0.97 0.025 95);                /* sand */
+
+  --gradient-hero: radial-gradient(ellipse 60% 50% at 50% 0%, oklch(0.58 0.20 250 / 0.18), transparent 60%),
+                   linear-gradient(180deg, oklch(0.18 0.05 252), oklch(0.14 0.05 252));
+  --gradient-electric: linear-gradient(135deg, oklch(0.55 0.22 250), oklch(0.68 0.18 235));
+  --gradient-warm: linear-gradient(135deg, oklch(0.96 0.02 240), oklch(0.94 0.03 230));
+  --shadow-glow: 0 30px 80px -30px oklch(0.58 0.20 250 / 0.55);
+  --shadow-soft: 0 12px 32px -16px oklch(0.18 0.05 252 / 0.25);
+  --shadow-card: 0 30px 70px -30px oklch(0.18 0.05 252 / 0.35);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .font-serif-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    font-style: normal;
+  }
+  /* Neutralize playful italics from earlier theme */
+  .font-serif-display .italic,
+  .font-serif-display em,
+  h1 .italic, h2 .italic, h3 .italic {
+    font-style: normal;
+    color: var(--electric);
+    background: linear-gradient(135deg, var(--electric), var(--electric-glow));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@utility bg-navy { background-color: var(--navy); }
+@utility bg-navy-deep { background-color: var(--navy-deep); }
+@utility text-electric { color: var(--electric); }
+@utility bg-electric { background-color: var(--electric); }
+@utility bg-hero { background: var(--gradient-hero); }
+@utility bg-electric-gradient { background: var(--gradient-electric); }
+@utility bg-warm-gradient { background: var(--gradient-warm); }
+@utility shadow-glow { box-shadow: var(--shadow-glow); }
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
+@utility shadow-card { box-shadow: var(--shadow-card); }
+
+@utility bg-cream { background-color: var(--cream); }
+@utility bg-peach { background-color: var(--peach); }
+@utility bg-mint { background-color: var(--mint); }
+@utility bg-sky-soft { background-color: var(--sky); }
+@utility bg-blush { background-color: var(--blush); }
+@utility bg-butter { background-color: var(--butter); }
+
+@utility glass {
+  background: linear-gradient(180deg, oklch(1 0 0 / 0.85), oklch(1 0 0 / 0.65));
+  border: 1px solid oklch(0.22 0.06 252 / 0.08);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+@utility glass-dark {
+  background: linear-gradient(180deg, oklch(1 0 0 / 0.08), oklch(1 0 0 / 0.03));
+  border: 1px solid oklch(1 0 0 / 0.12);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+
+@utility dotted-bg {
+  background-image: radial-gradient(oklch(0.22 0.06 252 / 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+@utility grid-bg {
+  background-image:
+    linear-gradient(oklch(0.22 0.06 252 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.22 0.06 252 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
